@@ -231,7 +231,7 @@ async function load(){
   /* bölümler */
   const CATS=[["gundem","Gündem"],["ekonomi","Ekonomi"],["dunya","Dünya"],["spor","Spor"]];
   cats.innerHTML=CATS.map(([id,name])=>{
-    const list=(F[id]||[]).slice(0,7);
+    const list=(F[id]||[]).slice(id==="gundem"?5:0, id==="gundem"?12:7);
     if(!list.length) return "";
     const [first,...rest]=list;
     return `<section class="cat" id="${id}">
