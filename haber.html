@@ -57,30 +57,60 @@ const $=(s,el=document)=>el.querySelector(s);
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $("#dateline").textContent=new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 const CATS={akis:"Son Dakika",ekonomi:"Ekonomi",dunya:"Dünya",spor:"Spor",gundem:"Gündem"};
+let DATA=null;
+function artHTML(f,a){
+  const paras=(a.paras&&a.paras.length?a.paras:[a.desc]).filter(Boolean);
+  const d=new Date(a.pub);
+  return `<span class="kick">${esc(CATS[f]||"Haber")} · ${esc(a.src||"")}</span>
+    <h1>${esc(a.title)}</h1>
+    <div class="meta">${isNaN(d)?"":d.toLocaleString("tr-TR",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})}</div>
+    <div class="body">${paras.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+    <div class="src">Kaynak: ${esc(a.src||"—")}</div>`;
+}
+function listOf(f){ return f==="akis" ? (DATA.items||[]) : ((DATA.feeds||{})[f]||[]); }
+let curF="akis", curI=0, loading=false;
+function sonraki(){
+  let L=listOf(curF);
+  if(curI+1 < L.length) return [curF, curI+1];
+  if(curF!=="akis" && (DATA.items||[]).length) return ["akis", 0];
+  return null;
+}
+function gozlemciKur(){
+  const s=document.createElement("div"); s.id="sentinel";
+  document.querySelector("main").appendChild(s);
+  const io=new IntersectionObserver(async es=>{
+    if(!es[0].isIntersecting || loading) return;
+    const nx=sonraki();
+    if(!nx){ s.remove(); io.disconnect(); const b=document.createElement("div"); b.className="state"; b.textContent="Akışın sonuna geldin."; b.style.padding="40px 0 60px"; document.querySelector("main").appendChild(b); return; }
+    loading=true;
+    [curF,curI]=nx;
+    const a=listOf(curF)[curI];
+    const art=document.createElement("article");
+    art.style.borderTop="3px double var(--ink)";
+    art.innerHTML=artHTML(curF,a);
+    document.querySelector("main").insertBefore(art, s);
+    history.replaceState(null,"",`haber.html?f=${curF}&i=${curI}`);
+    document.title=a.title+" — Milletin Bakışı";
+    loading=false;
+  },{rootMargin:"600px"});
+  io.observe(s);
+}
 async function load(){
   const q=new URLSearchParams(location.search);
-  const f=q.get("f")||"akis", i=parseInt(q.get("i")||"0",10);
-  let j;
+  curF=q.get("f")||"akis"; curI=parseInt(q.get("i")||"0",10);
   try{
     const r=await fetch("data/news.json?ts="+Date.now());
     if(!r.ok) throw 0;
-    j=await r.json();
+    DATA=await r.json();
   }catch(e){
     $("#art").innerHTML=`<div class="state">Haber şu an alınamıyor. Birazdan tekrar dene.</div><a class="back" href="index.html">← Ana Sayfaya Dön</a>`;
     return;
   }
-  const a=(f==="akis"?(j.items||[]):(j.feeds||{})[f]||[])[i];
+  const a=listOf(curF)[curI];
   if(!a){ $("#art").innerHTML=`<div class="state">Haber bulunamadı — liste tazelenmiş olabilir.</div><a class="back" href="index.html">← Ana Sayfaya Dön</a>`; return; }
   document.title=a.title+" — Milletin Bakışı";
-  const paras=(a.paras&&a.paras.length?a.paras:[a.desc]).filter(Boolean);
-  const d=new Date(a.pub);
-  $("#art").innerHTML=`
-    <span class="kick">${esc(CATS[f]||"Haber")}</span>
-    <h1>${esc(a.title)}</h1>
-    <div class="meta">${isNaN(d)?"":d.toLocaleString("tr-TR",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})}</div>
-    <div class="body">${paras.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
-    <div class="src">Kaynak: ${esc(a.src||"—")}</div>
-    <a class="back" href="index.html">← Ana Sayfaya Dön</a>`;
+  $("#art").innerHTML=artHTML(curF,a);
+  gozlemciKur();
 }
 load();
 </script>
