@@ -111,6 +111,21 @@ footer p{font-size:14px;opacity:.7;max-width:52ch}
 .twt b{font-size:15px}
 .twh{font-size:13px;opacity:.55}
 .twx{font-size:15px;line-height:1.55;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.lede-img{width:100%;height:auto;display:block;margin:0 0 18px;border:1px solid var(--sand)}
+.catimg{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:10px;border:1px solid var(--sand)}
+.kk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media(max-width:800px){.kk-grid{grid-template-columns:1fr}}
+.kk{background:#fff;border:1px solid var(--sand);padding:22px}
+.kk h3{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.25;margin-bottom:6px}
+.kk time{display:block;margin-bottom:14px}
+.kk .v{padding:12px 0;border-top:1px solid var(--sand)}
+.kk .v b{font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:4px}
+.kk .v .vt{font-family:var(--serif);font-size:17px;line-height:1.35;display:block}
+.kk .v q{font-size:14px;opacity:.75;display:block;margin-top:5px;quotes:"“" "”"}
+.kk-intro{display:grid;grid-template-columns:1fr 1.4fr;gap:26px;align-items:center;margin-bottom:22px}
+.kk-intro img{width:100%;height:auto;border:1px solid var(--sand)}
+.kk-intro p{font-family:var(--serif);font-size:19px;line-height:1.6;opacity:.85}
+@media(max-width:800px){.kk-intro{grid-template-columns:1fr}}
 .footbrand{font-family:var(--serif);font-weight:300;font-size:26px;letter-spacing:-.01em}
 .footbrand em{font-style:italic;color:var(--red)}
 </style>
@@ -161,6 +176,14 @@ footer p{font-size:14px;opacity:.7;max-width:52ch}
   <section id="mb" class="cat" aria-label="Milletin Bakışı tweetleri" style="display:none">
     <div class="cat-head"><span class="dot"></span><h2>Milletin Bakışı&#8217;ndan</h2><span class="count">X paylaşımları</span></div>
     <div id="tweets"></div>
+  </section>
+  <section id="kimne" class="cat" aria-label="Kim ne dedi" style="display:none">
+    <div class="cat-head"><span class="dot"></span><h2>Kim Ne Dedi?</h2><span class="count">aynı haber, farklı bakış</span></div>
+    <div class="kk-intro">
+      <img src="img/kimne.jpg" alt="Farklı bakış açılarını simgeleyen çizim" loading="lazy">
+      <p>Aynı olay, farklı manşet. Bir haber birden çok kaynakta yer aldığında her birinin başlığını ve üslubunu burada yan yana görürsün — yorum yok, takdir senin.</p>
+    </div>
+    <div class="kk-grid" id="kklist"></div>
   </section>
   <section id="akis" class="cat" aria-label="Son dakika akışı">
     <div class="cat-head"><span class="dot"></span><h2>Son Dakika Akışı</h2><span class="count">tüm kaynaklar</span></div>
@@ -228,6 +251,7 @@ async function load(){
   const m=items[0], side=items.slice(1,5);
   manset.innerHTML=m?`
     <div class="lede-main">
+      <img class="lede-img" src="img/gundem.jpg" alt="" loading="lazy">
       <span class="kick">Manşet</span>
       <h2><a href="${href(m)}">${esc(m.title)}</a></h2>
       ${m.desc?`<p>${esc(m.desc)}</p>`:""}
@@ -256,11 +280,26 @@ async function load(){
     return `<section class="cat" id="${id}">
       <div class="cat-head"><span class="dot"></span><h2>${name}</h2><span class="count">${list.length} haber</span></div>
       <div class="grid">${list.map(a=>`
-        <article>
+        <article><img class="catimg" src="img/${id}.jpg" alt="" loading="lazy">
         <h3><a href="${href(a)}">${esc(a.title)}</a></h3>
         <time>${esc(tsa(a.pub))}</time></article>`).join("")}</div>
     </section>`;
   }).join("");
+
+  /* Kim Ne Dedi? */
+  const kk=j.karsilastirma||[];
+  if(kk.length){
+    $("#kimne").style.display="";
+    $("#kklist").innerHTML=kk.map(k=>`
+      <div class="kk">
+        <h3>${esc(k.konu)}</h3>
+        <time>${esc(tsa(k.pub))}</time>
+        ${(k.varyantlar||[]).map(v=>`
+          <div class="v"><b>${esc(v.src)}</b>
+          <span class="vt">${esc(v.title)}</span>
+          ${v.quote?`<q>${esc(v.quote)}</q>`:""}</div>`).join("")}
+      </div>`).join("");
+  }
 
   const u=new Date(j.updated);
   $("#upd").textContent="Son güncelleme: "+(isNaN(u)?"—":u.toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}));
