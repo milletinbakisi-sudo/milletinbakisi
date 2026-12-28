@@ -47,7 +47,6 @@ a{color:inherit;text-decoration:none}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ticker .flow{animation:none;flex-wrap:wrap;white-space:normal;gap:16px}}
 
-.srcb{font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 .kick{font-family:var(--cond);font-weight:700;color:var(--red);letter-spacing:.2em;text-transform:uppercase;font-size:14px}
 time{font-family:var(--cond);font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
 
@@ -68,7 +67,7 @@ section.cat{padding:36px 0;border-bottom:1px solid var(--sand)}
 .cat-head .dot{width:12px;height:12px;background:var(--red);flex:none}
 .cat-head .count{font-family:var(--cond);letter-spacing:.1em;font-size:14px;opacity:.6;text-transform:uppercase}
 
-.rowlist article{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--sand)}
+.rowlist article{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--sand)}
 .rowlist h3{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.3}
 .rowlist h3 a{background-image:linear-gradient(var(--red),var(--red));background-size:0% 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .25s ease-out}
 .rowlist h3 a:hover{background-size:100% 1px}
@@ -80,7 +79,6 @@ section.cat{padding:36px 0;border-bottom:1px solid var(--sand)}
 
 footer{padding:36px 0 48px}
 .foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:3px double var(--ink);padding-top:24px;align-items:center}
-footer img{height:44px;width:auto}
 footer p{font-size:14px;opacity:.7;max-width:52ch}
 #upd{font-family:var(--cond);letter-spacing:.1em;text-transform:uppercase;font-size:13px;opacity:.6}
 
@@ -101,9 +99,20 @@ footer p{font-size:14px;opacity:.7;max-width:52ch}
   .rowlist article{grid-template-columns:1fr;gap:2px}
 }
 
-.tweet{padding:18px 0;border-bottom:1px solid var(--sand)}
-.tweet p{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.5;white-space:pre-line}
-.tweet time{display:block;margin-top:6px}
+.piy{display:flex;gap:16px;flex-wrap:wrap;opacity:.85}
+.rowlist h3,.grid h3,.lede-main h2,.lede-main p,.twx{overflow-wrap:anywhere}
+.twgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:700px){.twgrid{grid-template-columns:1fr}}
+.twcard{display:flex;gap:12px;background:#fff;border:1px solid var(--sand);border-radius:16px;padding:16px;text-decoration:none;transition:box-shadow .2s ease-out,transform .2s ease-out}
+.twcard:hover{box-shadow:0 8px 26px rgba(21,35,63,.10);transform:translateY(-2px)}
+.twav{width:44px;height:44px;border-radius:50%;flex:none}
+.twbody{display:flex;flex-direction:column;gap:6px;min-width:0}
+.twt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.twt b{font-size:15px}
+.twh{font-size:13px;opacity:.55}
+.twx{font-size:15px;line-height:1.55;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.footbrand{font-family:var(--serif);font-weight:300;font-size:26px;letter-spacing:-.01em}
+.footbrand em{font-style:italic;color:var(--red)}
 </style>
 </head>
 <body>
@@ -111,6 +120,7 @@ footer p{font-size:14px;opacity:.7;max-width:52ch}
 <div class="topbar">
   <div class="wrap">
     <span id="dateline">—</span>
+    <span class="piy" id="piyasa"></span>
     <span class="wx">
       <label for="city" style="opacity:.6">Hava:</label>
       <select id="city" aria-label="Şehir seç">
@@ -127,8 +137,7 @@ footer p{font-size:14px;opacity:.7;max-width:52ch}
 </div>
 
 <header class="masthead">
-  <h1 class="sr">Milletin Bakışı</h1>
-  <img src="logo.png" alt="Milletin Bakışı">
+  <h1 style="margin:0"><a class="brand" href="index.html">Milletin <em>Bakışı</em></a></h1>
   <p>Bağımsız · Güncel</p>
 </header>
 
@@ -150,7 +159,7 @@ footer p{font-size:14px;opacity:.7;max-width:52ch}
 <main class="wrap">
   <section id="manset" class="lede" aria-label="Manşet"></section>
   <section id="mb" class="cat" aria-label="Milletin Bakışı tweetleri" style="display:none">
-    <div class="cat-head"><span class="dot"></span><h2>Milletin Bakışı&#8217;ndan</h2><span class="count">X&#8217;te paylaşılanlar</span></div>
+    <div class="cat-head"><span class="dot"></span><h2>Milletin Bakışı&#8217;ndan</h2><span class="count">X paylaşımları</span></div>
     <div id="tweets"></div>
   </section>
   <section id="akis" class="cat" aria-label="Son dakika akışı">
@@ -164,7 +173,7 @@ footer p{font-size:14px;opacity:.7;max-width:52ch}
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <img src="logo.png" alt="Milletin Bakışı">
+        <div class="footbrand">Milletin <em>Bakışı</em></div>
         <p style="margin-top:10px">Gündem, ekonomi, dünya ve spor haberleri — tek sayfada, sade bir okuma deneyimi.</p>
       </div>
       <div><p id="upd">—</p></div>
@@ -204,6 +213,12 @@ async function load(){
     manset.innerHTML=`<div class="state" style="grid-column:1/-1">Haber akışı şu an alınamıyor; birazdan kendiliğinden tazelenecek.</div>`;
     return;
   }
+  const p=j.piyasalar;
+  if(p&&p.usd){
+    const f2=n=>"₺"+Number(n).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2});
+    const f0=n=>"₺"+Number(n).toLocaleString("tr-TR");
+    $("#piyasa").innerHTML=`<span>Dolar ${f2(p.usd)}</span>${p.eur?`<span>Euro ${f2(p.eur)}</span>`:""}${p.gram?`<span>Gram Altın ${f0(p.gram)}</span>`:""}`;
+  }
   const items=(j.items||[]);
   items.forEach((a,i)=>{a._f="akis";a._i=i;});
   const F=j.feeds||{};
@@ -213,23 +228,23 @@ async function load(){
   const m=items[0], side=items.slice(1,5);
   manset.innerHTML=m?`
     <div class="lede-main">
-      <span class="kick">Manşet · ${esc(m.src)}</span>
+      <span class="kick">Manşet</span>
       <h2><a href="${href(m)}">${esc(m.title)}</a></h2>
       ${m.desc?`<p>${esc(m.desc)}</p>`:""}
       <time>${esc(tsa(m.pub))}</time>
     </div>
     <div class="lede-side">${side.map(a=>`
-      <article><span class="srcb">${esc(a.src)}</span>
+      <article>
       <h3><a href="${href(a)}">${esc(a.title)}</a></h3>
       <time>${esc(tsa(a.pub))}</time></article>`).join("")}</div>`:"";
 
   /* ticker */
-  const tk=items.slice(0,10).map(a=>`<a href="${href(a)}">[${esc(a.src)}] ${esc(a.title)}</a>`).join("");
+  const tk=items.slice(0,10).map(a=>`<a href="${href(a)}">${esc(a.title)}</a>`).join("");
   $("#tickerflow").innerHTML=tk+tk;
 
   /* son dakika akışı */
   $("#akislist").innerHTML=items.slice(5,25).map(a=>`
-    <article><span class="srcb">${esc(a.src)}</span>
+    <article>
     <h3><a href="${href(a)}">${esc(a.title)}</a></h3>
     <time>${esc(tsa(a.pub))}</time></article>`).join("");
 
@@ -241,7 +256,7 @@ async function load(){
     return `<section class="cat" id="${id}">
       <div class="cat-head"><span class="dot"></span><h2>${name}</h2><span class="count">${list.length} haber</span></div>
       <div class="grid">${list.map(a=>`
-        <article><span class="srcb">${esc(a.src)}</span>
+        <article>
         <h3><a href="${href(a)}">${esc(a.title)}</a></h3>
         <time>${esc(tsa(a.pub))}</time></article>`).join("")}</div>
     </section>`;
@@ -251,6 +266,7 @@ async function load(){
   $("#upd").textContent="Son güncelleme: "+(isNaN(u)?"—":u.toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}));
 }
 load();
+const X_HESAP="";
 async function loadTweets(){
   try{
     const r=await fetch("data/tweets.json?ts="+Date.now());
@@ -259,10 +275,13 @@ async function loadTweets(){
     const tw=j.tweets||[];
     if(!tw.length) return;
     $("#mb").style.display="";
-    $("#tweets").innerHTML=tw.slice(0,10).map(t=>{
+    $("#tweets").className="twgrid";
+    $("#tweets").innerHTML=tw.slice(0,6).map(t=>{
       const d=new Date(t.ts);
       const temiz=String(t.text).replace(/https:\/\/\S+\s*$/,"").trim();
-      return `<article class="tweet"><p>${esc(temiz)}</p><time>${isNaN(d)?"":d.toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</time></article>`;
+      const zaman=isNaN(d)?"":d.toLocaleString("tr-TR",{day:"numeric",month:"short"});
+      const ic=`<img class="twav" src="logo-kare.png" alt=""><span class="twbody"><span class="twt"><b>Milletin Bakışı</b><span class="twh">${X_HESAP?"@"+X_HESAP+" · ":""}${zaman}</span></span><span class="twx">${esc(temiz)}</span></span>`;
+      return X_HESAP?`<a class="twcard" href="https://x.com/${X_HESAP}" target="_blank" rel="noopener">${ic}</a>`:`<article class="twcard">${ic}</article>`;
     }).join("");
   }catch(e){}
 }
