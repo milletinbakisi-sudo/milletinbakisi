@@ -24,12 +24,13 @@ a{color:inherit}
 .topbar a{text-decoration:none}
 .topbar a:hover{color:var(--red)}
 .masthead{text-align:center;padding:22px 20px 16px;border-bottom:3px double var(--ink)}
-.masthead img{max-width:min(300px,70vw);height:auto;margin:0 auto;display:block}
+.brand{font-family:var(--serif);font-weight:300;font-size:clamp(26px,4.5vw,36px);letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.brand em{font-style:italic;color:var(--red)}
 article{padding:36px 0 24px}
 .kick{font-family:var(--cond);font-weight:700;color:var(--red);letter-spacing:.2em;text-transform:uppercase;font-size:14px}
-h1{font-family:var(--serif);font-weight:300;letter-spacing:-.01em;font-size:clamp(28px,4.5vw,46px);line-height:1.12;margin:12px 0 14px}
+h1{overflow-wrap:anywhere;font-family:var(--serif);font-weight:300;letter-spacing:-.01em;font-size:clamp(28px,4.5vw,46px);line-height:1.12;margin:12px 0 14px}
 .meta{font-family:var(--cond);font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin-bottom:20px}
-.body p{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.75;margin-bottom:18px;max-width:68ch}
+.body p{overflow-wrap:anywhere;font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.75;margin-bottom:18px;max-width:68ch}
 .src{margin-top:32px;padding-top:16px;border-top:1px solid var(--sand);font-family:var(--cond);font-size:14px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
 .back{display:inline-block;margin:26px 0 40px;font-family:var(--cond);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:15px;border:1px solid var(--ink);padding:10px 22px;text-decoration:none;transition:background .2s ease-out,color .2s ease-out}
 .back:hover{background:var(--ink);color:var(--paper)}
@@ -47,7 +48,7 @@ h1{font-family:var(--serif);font-weight:300;letter-spacing:-.01em;font-size:clam
   </div>
 </div>
 <header class="masthead">
-  <a href="index.html"><img src="logo.png" alt="Milletin Bakışı"></a>
+  <a class="brand" href="index.html">Milletin <em>Bakışı</em></a>
 </header>
 <main class="wrap">
   <article id="art"><div class="state"><span class="spin"></span>Haber yükleniyor…</div></article>
@@ -61,7 +62,7 @@ let DATA=null;
 function artHTML(f,a){
   const paras=(a.paras&&a.paras.length?a.paras:[a.desc]).filter(Boolean);
   const d=new Date(a.pub);
-  return `<span class="kick">${esc(CATS[f]||"Haber")} · ${esc(a.src||"")}</span>
+  return `<span class="kick">${esc(CATS[f]||"Haber")}</span>
     <h1>${esc(a.title)}</h1>
     <div class="meta">${isNaN(d)?"":d.toLocaleString("tr-TR",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})}</div>
     <div class="body">${paras.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
