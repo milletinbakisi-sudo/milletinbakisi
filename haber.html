@@ -78,10 +78,11 @@ function sonraki(){
 function gozlemciKur(){
   const s=document.createElement("div"); s.id="sentinel";
   document.querySelector("main").appendChild(s);
-  const io=new IntersectionObserver(async es=>{
-    if(!es[0].isIntersecting || loading) return;
+  function yukle(){
+    if(loading) return;
+    if(s.getBoundingClientRect().top > innerHeight+600) return;
     const nx=sonraki();
-    if(!nx){ s.remove(); io.disconnect(); const b=document.createElement("div"); b.className="state"; b.textContent="Akışın sonuna geldin."; b.style.padding="40px 0 60px"; document.querySelector("main").appendChild(b); return; }
+    if(!nx){ s.remove(); const b=document.createElement("div"); b.className="state"; b.textContent="Akışın sonuna geldin."; b.style.padding="40px 0 60px"; document.querySelector("main").appendChild(b); return; }
     loading=true;
     [curF,curI]=nx;
     const a=listOf(curF)[curI];
@@ -92,8 +93,11 @@ function gozlemciKur(){
     history.replaceState(null,"",`haber.html?f=${curF}&i=${curI}`);
     document.title=a.title+" — Milletin Bakışı";
     loading=false;
-  },{rootMargin:"600px"});
+    setTimeout(yukle, 250);
+  }
+  const io=new IntersectionObserver(es=>{ if(es[0].isIntersecting) yukle(); },{rootMargin:"600px"});
   io.observe(s);
+  setTimeout(yukle, 300);
 }
 async function load(){
   const q=new URLSearchParams(location.search);
