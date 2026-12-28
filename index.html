@@ -100,6 +100,10 @@ footer p{font-size:14px;opacity:.7;max-width:52ch}
   .ticker .label{font-size:13px;padding:0 10px}
   .rowlist article{grid-template-columns:1fr;gap:2px}
 }
+
+.tweet{padding:18px 0;border-bottom:1px solid var(--sand)}
+.tweet p{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.5;white-space:pre-line}
+.tweet time{display:block;margin-top:6px}
 </style>
 </head>
 <body>
@@ -145,6 +149,10 @@ footer p{font-size:14px;opacity:.7;max-width:52ch}
 
 <main class="wrap">
   <section id="manset" class="lede" aria-label="Manşet"></section>
+  <section id="mb" class="cat" aria-label="Milletin Bakışı tweetleri" style="display:none">
+    <div class="cat-head"><span class="dot"></span><h2>Milletin Bakışı&#8217;ndan</h2><span class="count">X&#8217;te paylaşılanlar</span></div>
+    <div id="tweets"></div>
+  </section>
   <section id="akis" class="cat" aria-label="Son dakika akışı">
     <div class="cat-head"><span class="dot"></span><h2>Son Dakika Akışı</h2><span class="count">tüm kaynaklar</span></div>
     <div class="rowlist" id="akislist"></div>
@@ -243,6 +251,22 @@ async function load(){
   $("#upd").textContent="Son güncelleme: "+(isNaN(u)?"—":u.toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}));
 }
 load();
+async function loadTweets(){
+  try{
+    const r=await fetch("data/tweets.json?ts="+Date.now());
+    if(!r.ok) return;
+    const j=await r.json();
+    const tw=j.tweets||[];
+    if(!tw.length) return;
+    $("#mb").style.display="";
+    $("#tweets").innerHTML=tw.slice(0,10).map(t=>{
+      const d=new Date(t.ts);
+      const temiz=String(t.text).replace(/https:\/\/\S+\s*$/,"").trim();
+      return `<article class="tweet"><p>${esc(temiz)}</p><time>${isNaN(d)?"":d.toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}</time></article>`;
+    }).join("");
+  }catch(e){}
+}
+loadTweets();
 </script>
 </body>
 </html>
