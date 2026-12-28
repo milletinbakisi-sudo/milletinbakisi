@@ -27,8 +27,9 @@ a{color:inherit;text-decoration:none}
 .topbar .wx{display:flex;align-items:center;gap:8px}
 .topbar select{font:inherit;background:transparent;border:none;color:inherit;cursor:pointer;text-transform:uppercase;letter-spacing:.06em}
 
-.masthead{text-align:center;padding:34px 20px 26px;border-bottom:1px solid var(--sand)}
-.masthead img{max-width:min(520px,88vw);height:auto;margin:0 auto;display:block}
+.masthead{text-align:center;padding:40px 20px 32px;border-bottom:1px solid var(--sand)}
+.brand{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(40px,7.6vw,78px);line-height:1;color:var(--ink);text-decoration:none;display:inline-block}
+.brand em{font-style:normal;background:var(--red);color:#fff;padding:4px 16px 7px;margin-left:8px;display:inline-block}
 .masthead p{font-family:var(--cond);letter-spacing:.35em;text-transform:uppercase;font-size:13px;margin-top:12px;opacity:.7}
 
 .nav{border-bottom:3px double var(--ink)}
@@ -62,8 +63,8 @@ time{font-family:var(--cond);font-size:13px;letter-spacing:.08em;text-transform:
 .lede-side h3 a:hover{color:var(--red)}
 
 section.cat{padding:36px 0;border-bottom:1px solid var(--sand)}
-.cat-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
-.cat-head h2{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;font-size:clamp(30px,4vw,46px)}
+.cat-head{display:flex;align-items:center;gap:14px;margin-bottom:20px;border-bottom:3px solid var(--ink);padding-bottom:10px}
+.cat-head h2{font-family:var(--cond);font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:clamp(26px,3.6vw,38px);line-height:1}
 .cat-head .dot{width:12px;height:12px;background:var(--red);flex:none}
 .cat-head .count{font-family:var(--cond);letter-spacing:.1em;font-size:14px;opacity:.6;text-transform:uppercase}
 
@@ -111,7 +112,7 @@ footer p{font-size:14px;opacity:.7;max-width:52ch}
 .twt b{font-size:15px}
 .twh{font-size:13px;opacity:.55}
 .twx{font-size:15px;line-height:1.55;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
-.lede-img{width:100%;height:auto;display:block;margin:0 0 18px;border:1px solid var(--sand)}
+.lede-img{width:100%;height:auto;display:block;margin:0 0 6px;border:1px solid var(--sand)} .fkaynak{display:block;font-family:var(--cond);font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:16px}
 .catimg{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:10px;border:1px solid var(--sand)}
 .grid article:nth-child(3n+2) .catimg{object-position:center 15%}
 .grid article:nth-child(3n) .catimg{object-position:center 85%}
@@ -128,8 +129,8 @@ footer p{font-size:14px;opacity:.7;max-width:52ch}
 .kk-intro img{width:100%;height:auto;border:1px solid var(--sand)}
 .kk-intro p{font-family:var(--serif);font-size:19px;line-height:1.6;opacity:.85}
 @media(max-width:800px){.kk-intro{grid-template-columns:1fr}}
-.footbrand{font-family:var(--serif);font-weight:300;font-size:26px;letter-spacing:-.01em}
-.footbrand em{font-style:italic;color:var(--red)}
+.footbrand{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:24px;letter-spacing:.03em}
+.footbrand em{font-style:normal;background:var(--red);color:#fff;padding:1px 8px 3px;margin-left:4px}
 </style>
 </head>
 <body>
@@ -211,6 +212,8 @@ const $=(s,el=document)=>el.querySelector(s);
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tsa=p=>{const d=new Date(p);return isNaN(d)?"":d.toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});};
 const href=a=>`haber.html?f=${encodeURIComponent(a._f)}&i=${a._i}`;
+const prox=u=>"https://images.weserv.nl/?url="+encodeURIComponent(String(u).replace(/^https?:\/\//,""))+"&w=1200&h=675&fit=cover";
+const fotoHTML=(a,cls)=>a.img?`<img class="${cls}" src="${prox(a.img)}" alt="" loading="lazy" onerror="this.outerHTML=''"><span class="fkaynak">Fotoğraf: ${esc(a.src)}</span>`:"";
 $("#dateline").textContent=new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 
 const WMO={0:"Açık",1:"Az bulutlu",2:"Parçalı bulutlu",3:"Çok bulutlu",45:"Sisli",48:"Sisli",51:"Çisenti",61:"Yağmurlu",63:"Yağmurlu",65:"Şiddetli yağmur",71:"Karlı",73:"Karlı",75:"Yoğun kar",80:"Sağanak",95:"Fırtınalı"};
@@ -253,7 +256,7 @@ async function load(){
   const m=items[0], side=items.slice(1,5);
   manset.innerHTML=m?`
     <div class="lede-main">
-      <img class="lede-img" src="img/gundem.jpg" alt="" loading="lazy">
+      ${fotoHTML(m,"lede-img")}
       <span class="kick">Manşet</span>
       <h2><a href="${href(m)}">${esc(m.title)}</a></h2>
       ${m.desc?`<p>${esc(m.desc)}</p>`:""}
@@ -282,7 +285,7 @@ async function load(){
     return `<section class="cat" id="${id}">
       <div class="cat-head"><span class="dot"></span><h2>${name}</h2><span class="count">${list.length} haber</span></div>
       <div class="grid">${list.map(a=>`
-        <article><img class="catimg" src="img/${id}.jpg" alt="" loading="lazy">
+        <article>${fotoHTML(a,"catimg")}
         <h3><a href="${href(a)}">${esc(a.title)}</a></h3>
         <time>${esc(tsa(a.pub))}</time></article>`).join("")}</div>
     </section>`;
@@ -307,7 +310,7 @@ async function load(){
   $("#upd").textContent="Son güncelleme: "+(isNaN(u)?"—":u.toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}));
 }
 load();
-const X_HESAP="";
+const X_HESAP="MilletinBakisi";
 async function loadTweets(){
   try{
     const r=await fetch("data/tweets.json?ts="+Date.now());
