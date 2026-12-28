@@ -16,72 +16,106 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;min-height:100dvh}
+body{background:#eceae4;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;min-height:100dvh}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-.topbar{border-bottom:1px solid var(--sand);font-family:var(--cond);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
-.topbar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:44px;gap:12px;flex-wrap:wrap}
-.topbar .wx{display:flex;align-items:center;gap:8px}
-.topbar select{font:inherit;background:transparent;border:none;color:inherit;cursor:pointer;text-transform:uppercase;letter-spacing:.06em}
+.hdr{background:var(--red);color:#fff}
+.hdr .wrap{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.brand{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(26px,3.4vw,34px);line-height:1;color:#fff}
+.brand em{font-style:normal;background:var(--ink);padding:3px 12px 5px;margin-left:6px;display:inline-block}
+.nv{display:flex;gap:22px;flex-wrap:wrap}
+.nv a{font-family:var(--cond);font-weight:600;font-size:16px;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
+.nv a:hover{opacity:1;text-decoration:underline 2px}
 
-.masthead{text-align:center;padding:40px 20px 32px;border-bottom:1px solid var(--sand)}
-.brand{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(40px,7.6vw,78px);line-height:1;color:var(--ink);text-decoration:none;display:inline-block}
-.brand em{font-style:normal;background:var(--red);color:#fff;padding:4px 16px 7px;margin-left:8px;display:inline-block}
-.masthead p{font-family:var(--cond);letter-spacing:.35em;text-transform:uppercase;font-size:13px;margin-top:12px;opacity:.7}
-
-.nav{border-bottom:3px double var(--ink)}
-.nav ul{list-style:none;display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
-.nav a{font-family:var(--cond);font-weight:600;font-size:16px;letter-spacing:.12em;text-transform:uppercase;display:block;padding:12px 18px;position:relative}
-.nav a::after{content:"";position:absolute;left:18px;right:18px;bottom:8px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s ease-out}
-.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+.subbar{background:var(--ink);color:#fff;font-family:var(--cond);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.subbar .wrap{max-width:1240px;margin:0 auto;padding:7px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.subbar .piy{display:flex;gap:16px;flex-wrap:wrap;opacity:.9}
+.subbar .wx{display:flex;align-items:center;gap:8px;margin-left:auto}
+.subbar select{font:inherit;background:transparent;border:none;color:#fff;cursor:pointer;text-transform:uppercase;letter-spacing:.06em}
+.subbar select option{color:var(--ink)}
 
 .ticker{display:flex;align-items:stretch;background:var(--sun);border-bottom:1px solid var(--ink);overflow:hidden}
 .ticker .label{background:var(--red);color:#fff;font-family:var(--cond);font-weight:700;letter-spacing:.15em;text-transform:uppercase;font-size:15px;display:flex;align-items:center;padding:0 16px;white-space:nowrap}
 .ticker .rail{overflow:hidden;flex:1;display:flex;align-items:center}
 .ticker .flow{display:flex;gap:48px;white-space:nowrap;padding:10px 0;animation:tick 45s linear infinite;will-change:transform}
 .ticker:hover .flow{animation-play-state:paused}
-.ticker .flow a{font-family:var(--cond);font-weight:500;font-size:15px;letter-spacing:.03em}
+.ticker .flow a{font-family:var(--cond);font-weight:500;font-size:15px;letter-spacing:.03em;color:var(--ink)}
 .ticker .flow a:hover{color:var(--red)}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ticker .flow{animation:none;flex-wrap:wrap;white-space:normal;gap:16px}}
 
-.kick{font-family:var(--cond);font-weight:700;color:var(--red);letter-spacing:.2em;text-transform:uppercase;font-size:14px}
-time{font-family:var(--cond);font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 20px}
 
-.lede-main .swap{transition:opacity .45s ease-out,transform .45s ease-out}
-.lede-main.gecis .swap{opacity:0;transform:translateY(10px)}
-.lede{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;padding:36px 0;border-bottom:1px solid var(--sand)}
-.lede-main h2{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;font-size:clamp(30px,4.2vw,54px);line-height:1.05;margin:10px 0 14px}
-.lede-main h2 a{background-image:linear-gradient(var(--red),var(--red));background-size:0% 2px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .3s ease-out}
-.lede-main h2 a:hover{background-size:100% 2px}
-.lede-main p{opacity:.85;max-width:62ch;font-size:17px}
-.lede-side{display:flex;flex-direction:column}
-.lede-side article{padding:13px 0;border-bottom:1px solid var(--sand)}
-.lede-side article:first-child{padding-top:0}
-.lede-side h3{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.25}
-.lede-side h3 a:hover{color:var(--red)}
+/* manşet mozaiği */
+.hero{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:10px}
+.hitem{position:relative;overflow:hidden;color:#fff;background:var(--ink)}
+.hitem img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease-out}
+.hitem:hover img{transform:scale(1.04)}
+.hitem .ov{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(21,35,63,.94));padding:26px 12px 10px}
+.hitem h3{font-family:var(--cond);font-weight:600;font-size:16px;line-height:1.15;text-transform:uppercase}
+.hitem .fk{position:absolute;top:8px;right:10px;font-family:var(--cond);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:rgba(21,35,63,.7);padding:2px 8px}
+.hitem.big{grid-column:span 2;grid-row:span 2}
+.hitem.big h3{font-size:clamp(20px,2.6vw,30px)}
+.hitem.big .swap{transition:opacity .45s ease-out,transform .45s ease-out}
+.hitem.big.gecis .swap{opacity:0;transform:translateY(10px)}
+@media(max-width:900px){.hero{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}.hitem.big{grid-column:span 2}}
+@media(max-width:560px){.hero{grid-template-columns:1fr;grid-auto-rows:200px}.hitem.big{grid-column:span 1}}
 
-section.cat{padding:36px 0;border-bottom:1px solid var(--sand)}
-.cat-head{display:flex;align-items:center;gap:14px;margin-bottom:20px;border-bottom:3px solid var(--ink);padding-bottom:10px}
-.cat-head h2{font-family:var(--cond);font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:clamp(26px,3.6vw,38px);line-height:1}
-.cat-head .dot{width:12px;height:12px;background:var(--red);flex:none}
-.cat-head .count{font-family:var(--cond);letter-spacing:.1em;font-size:14px;opacity:.6;text-transform:uppercase}
+/* bölüm başlıkları */
+.sec{display:flex;align-items:center;background:var(--ink);margin:26px 0 14px}
+.sec h2{font-family:var(--cond);font-weight:700;font-size:19px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--red);padding:7px 16px}
+.sec .count{font-family:var(--cond);letter-spacing:.1em;font-size:13px;color:#fff;opacity:.7;text-transform:uppercase;padding-left:14px}
+.sec i{flex:1;height:1px;background:var(--ink)}
 
-.rowlist article{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--sand)}
+/* kartlar */
+.row5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media(max-width:1000px){.row5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.row5{grid-template-columns:repeat(2,1fr)}}
+.mini{background:#fff;border:1px solid #dcd8cf;display:flex;flex-direction:column}
+.mini img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.mini h4{font-family:var(--cond);font-weight:600;font-size:15px;line-height:1.22;padding:9px 11px 6px;color:var(--ink);text-transform:uppercase}
+.mini .fk{font-family:var(--cond);font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;padding:0 11px 9px;margin-top:auto}
+.mini:hover h4{color:var(--red)}
+
+/* son dakika akışı */
+.rowlist{background:#fff;border:1px solid #dcd8cf}
+.rowlist article{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:baseline;padding:12px 16px;border-bottom:1px solid #e7e4dc}
+.rowlist article:last-child{border-bottom:none}
 .rowlist h3{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.3}
 .rowlist h3 a{background-image:linear-gradient(var(--red),var(--red));background-size:0% 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .25s ease-out}
 .rowlist h3 a:hover{background-size:100% 1px}
+time{font-family:var(--cond);font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
 
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 32px}
-.grid h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.25}
-.grid h3 a:hover{color:var(--red)}
-.grid article{display:flex;flex-direction:column;gap:7px;padding-bottom:16px;border-bottom:1px solid var(--sand)}
+/* tweet kartları */
+.twgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:700px){.twgrid{grid-template-columns:1fr}}
+.twcard{display:flex;gap:12px;background:#fff;border:1px solid #dcd8cf;padding:16px;text-decoration:none;transition:box-shadow .2s ease-out,transform .2s ease-out}
+.twcard:hover{box-shadow:0 8px 26px rgba(21,35,63,.10);transform:translateY(-2px)}
+.twav{width:44px;height:44px;border-radius:50%;flex:none}
+.twbody{display:flex;flex-direction:column;gap:6px;min-width:0}
+.twt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.twt b{font-size:15px}
+.twh{font-size:13px;opacity:.55}
+.twx{font-size:15px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 
-footer{padding:36px 0 48px}
-.foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:3px double var(--ink);padding-top:24px;align-items:center}
+/* kim ne dedi */
+.kk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:800px){.kk-grid{grid-template-columns:1fr}}
+.kk{background:#fff;border:1px solid #dcd8cf;padding:20px}
+.kk h3{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.25;margin-bottom:6px}
+.kk time{display:block;margin-bottom:12px}
+.kk .v{padding:11px 0;border-top:1px solid #e7e4dc}
+.kk .v b{font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:4px}
+.kk .v .vt{font-family:var(--serif);font-size:17px;line-height:1.35;display:block}
+.kk .v q{font-size:14px;opacity:.75;display:block;margin-top:5px;quotes:"“" "”"}
+.kk-note{font-family:var(--serif);font-size:17px;opacity:.75;margin-bottom:16px;max-width:70ch}
+
+footer{margin-top:30px;background:var(--ink);color:#fff}
+.foot-grid{max-width:1240px;margin:0 auto;padding:26px 20px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.footbrand{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:24px;letter-spacing:.03em}
+.footbrand em{font-style:normal;background:var(--red);color:#fff;padding:2px 10px 3px;margin-left:5px}
 footer p{font-size:14px;opacity:.7;max-width:52ch}
 #upd{font-family:var(--cond);letter-spacing:.1em;text-transform:uppercase;font-size:13px;opacity:.6}
 
@@ -89,55 +123,24 @@ footer p{font-size:14px;opacity:.7;max-width:52ch}
 .spin{display:inline-block;width:26px;height:26px;border:3px solid var(--sand);border-top-color:var(--red);border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle;margin-right:10px}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
-
-@media (max-width:900px){
-  .lede{grid-template-columns:1fr;gap:24px}
-  .grid{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:600px){
-  .grid{grid-template-columns:1fr}
-  .masthead{padding:26px 16px 20px}
-  .nav a{padding:12px 12px;font-size:15px}
-  .ticker .label{font-size:13px;padding:0 10px}
-  .rowlist article{grid-template-columns:1fr;gap:2px}
-}
-
-.piy{display:flex;gap:16px;flex-wrap:wrap;opacity:.85}
-.rowlist h3,.grid h3,.lede-main h2,.lede-main p,.twx{overflow-wrap:anywhere}
-.twgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-@media(max-width:700px){.twgrid{grid-template-columns:1fr}}
-.twcard{display:flex;gap:12px;background:#fff;border:1px solid var(--sand);border-radius:16px;padding:16px;text-decoration:none;transition:box-shadow .2s ease-out,transform .2s ease-out}
-.twcard:hover{box-shadow:0 8px 26px rgba(21,35,63,.10);transform:translateY(-2px)}
-.twav{width:44px;height:44px;border-radius:50%;flex:none}
-.twbody{display:flex;flex-direction:column;gap:6px;min-width:0}
-.twt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.twt b{font-size:15px}
-.twh{font-size:13px;opacity:.55}
-.twx{font-size:15px;line-height:1.55;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
-.lede-img{width:100%;height:auto;display:block;margin:0 0 6px;border:1px solid var(--sand)} .fkaynak{display:block;font-family:var(--cond);font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:16px}
-.catimg{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:10px;border:1px solid var(--sand)}
-.grid article:nth-child(3n+2) .catimg{object-position:center 15%}
-.grid article:nth-child(3n) .catimg{object-position:center 85%}
-.kk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-@media(max-width:800px){.kk-grid{grid-template-columns:1fr}}
-.kk{background:#fff;border:1px solid var(--sand);padding:22px}
-.kk h3{font-family:var(--serif);font-weight:400;font-size:23px;line-height:1.25;margin-bottom:6px}
-.kk time{display:block;margin-bottom:14px}
-.kk .v{padding:12px 0;border-top:1px solid var(--sand)}
-.kk .v b{font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:4px}
-.kk .v .vt{font-family:var(--serif);font-size:17px;line-height:1.35;display:block}
-.kk .v q{font-size:14px;opacity:.75;display:block;margin-top:5px;quotes:"“" "”"}
-.kk-intro{display:grid;grid-template-columns:1fr 1.4fr;gap:26px;align-items:center;margin-bottom:22px}
-.kk-intro img{width:100%;height:auto;border:1px solid var(--sand)}
-.kk-intro p{font-family:var(--serif);font-size:19px;line-height:1.6;opacity:.85}
-@media(max-width:800px){.kk-intro{grid-template-columns:1fr}}
-.footbrand{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:24px;letter-spacing:.03em}
-.footbrand em{font-style:normal;background:var(--red);color:#fff;padding:1px 8px 3px;margin-left:4px}
 </style>
 </head>
 <body>
 
-<div class="topbar">
+<header class="hdr">
+  <div class="wrap">
+    <h1 style="margin:0"><a class="brand" href="index.html">Milletin <em>Bakışı</em></a></h1>
+    <nav class="nv" aria-label="Bölümler">
+      <a href="#akis">Son Dakika</a>
+      <a href="#kimne">Kim Ne Dedi?</a>
+      <a href="#ekonomi">Ekonomi</a>
+      <a href="#dunya">Dünya</a>
+      <a href="#spor">Spor</a>
+    </nav>
+  </div>
+</header>
+
+<div class="subbar">
   <div class="wrap">
     <span id="dateline">—</span>
     <span class="piy" id="piyasa"></span>
@@ -156,56 +159,40 @@ footer p{font-size:14px;opacity:.7;max-width:52ch}
   </div>
 </div>
 
-<header class="masthead">
-  <h1 style="margin:0"><a class="brand" href="index.html">Milletin <em>Bakışı</em></a></h1>
-  <p>Bağımsız · Güncel</p>
-</header>
-
-<nav class="nav" aria-label="Bölümler">
-  <ul>
-    <li><a href="#manset">Manşet</a></li>
-    <li><a href="#akis">Son Dakika</a></li>
-    <li><a href="#ekonomi">Ekonomi</a></li>
-    <li><a href="#dunya">Dünya</a></li>
-    <li><a href="#spor">Spor</a></li>
-  </ul>
-</nav>
-
 <div class="ticker" aria-label="Son dakika">
   <span class="label">Son Dakika</span>
   <div class="rail"><div class="flow" id="tickerflow"></div></div>
 </div>
 
 <main class="wrap">
-  <section id="manset" class="lede" aria-label="Manşet"></section>
-  <section id="mb" class="cat" aria-label="Milletin Bakışı tweetleri" style="display:none">
-    <div class="cat-head"><span class="dot"></span><h2>Milletin Bakışı&#8217;ndan</h2><span class="count">X paylaşımları</span></div>
+  <section id="manset" aria-label="Manşet"><div class="state"><span class="spin"></span>Haberler yükleniyor…</div></section>
+
+  <section id="mb" aria-label="Milletin Bakışı tweetleri" style="display:none">
+    <div class="sec"><h2>Milletin Bakışı&#8217;ndan</h2><span class="count">X paylaşımları</span><i></i></div>
     <div id="tweets"></div>
   </section>
-  <section id="kimne" class="cat" aria-label="Kim ne dedi" style="display:none">
-    <div class="cat-head"><span class="dot"></span><h2>Kim Ne Dedi?</h2><span class="count">aynı haber, farklı bakış</span></div>
-    <div class="kk-intro">
-      <img src="img/kimne.jpg" alt="Farklı bakış açılarını simgeleyen çizim" loading="lazy">
-      <p>Aynı olay, farklı manşet. Bir haber birden çok kaynakta yer aldığında her birinin başlığını ve üslubunu burada yan yana görürsün — yorum yok, takdir senin.</p>
-    </div>
+
+  <section id="kimne" aria-label="Kim ne dedi" style="display:none">
+    <div class="sec"><h2>Kim Ne Dedi?</h2><span class="count">aynı haber, farklı bakış</span><i></i></div>
+    <p class="kk-note">Aynı olay, farklı manşet. Bir haber birden çok kaynakta yer aldığında her birinin başlığını ve üslubunu burada yan yana görürsün — yorum yok, takdir senin.</p>
     <div class="kk-grid" id="kklist"></div>
   </section>
-  <section id="akis" class="cat" aria-label="Son dakika akışı">
-    <div class="cat-head"><span class="dot"></span><h2>Son Dakika Akışı</h2><span class="count">tüm kaynaklar</span></div>
+
+  <section id="akis" aria-label="Son dakika akışı">
+    <div class="sec"><h2>Son Dakika Akışı</h2><span class="count">tüm kaynaklar</span><i></i></div>
     <div class="rowlist" id="akislist"></div>
   </section>
+
   <div id="cats"></div>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <div class="footbrand">Milletin <em>Bakışı</em></div>
-        <p style="margin-top:10px">Gündem, ekonomi, dünya ve spor haberleri — tek sayfada, sade bir okuma deneyimi.</p>
-      </div>
-      <div><p id="upd">—</p></div>
+  <div class="foot-grid">
+    <div>
+      <div class="footbrand">Milletin <em>Bakışı</em></div>
+      <p style="margin-top:10px">Gündem, ekonomi, dünya ve spor haberleri — tek sayfada, sade bir okuma deneyimi.</p>
     </div>
+    <div><p id="upd">—</p></div>
   </div>
 </footer>
 
@@ -214,8 +201,7 @@ const $=(s,el=document)=>el.querySelector(s);
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tsa=p=>{const d=new Date(p);return isNaN(d)?"":d.toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});};
 const href=a=>`haber.html?f=${encodeURIComponent(a._f)}&i=${a._i}`;
-const prox=u=>"https://images.weserv.nl/?url="+encodeURIComponent(String(u).replace(/^https?:\/\//,""))+"&w=1200&h=675&fit=cover";
-const fotoHTML=(a,cls)=>a.img?`<img class="${cls}" src="${prox(a.img)}" alt="" loading="lazy" onerror="this.outerHTML=''"><span class="fkaynak">Fotoğraf: ${esc(a.src)}</span>`:"";
+const prox=(u,w,hq)=>"https://images.weserv.nl/?url="+encodeURIComponent(String(u).replace(/^https?:\/\//,""))+`&w=${w}&h=${hq}&fit=cover`;
 $("#dateline").textContent=new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 
 const WMO={0:"Açık",1:"Az bulutlu",2:"Parçalı bulutlu",3:"Çok bulutlu",45:"Sisli",48:"Sisli",51:"Çisenti",61:"Yağmurlu",63:"Yağmurlu",65:"Şiddetli yağmur",71:"Karlı",73:"Karlı",75:"Yoğun kar",80:"Sağanak",95:"Fırtınalı"};
@@ -233,14 +219,13 @@ $("#city").addEventListener("change",e=>wx(e.target.value));
 
 async function load(){
   const manset=$("#manset");
-  manset.innerHTML=`<div class="state" style="grid-column:1/-1"><span class="spin"></span>Haberler yükleniyor…</div>`;
   let j;
   try{
     const r=await fetch("data/news.json?ts="+Date.now());
     if(!r.ok) throw 0;
     j=await r.json();
   }catch(e){
-    manset.innerHTML=`<div class="state" style="grid-column:1/-1">Haber akışı şu an alınamıyor; birazdan kendiliğinden tazelenecek.</div>`;
+    manset.innerHTML=`<div class="state">Haber akışı şu an alınamıyor; birazdan kendiliğinden tazelenecek.</div>`;
     return;
   }
   const p=j.piyasalar;
@@ -254,35 +239,30 @@ async function load(){
   const F=j.feeds||{};
   Object.entries(F).forEach(([k,arr])=>arr.forEach((a,i)=>{a._f=k;a._i=i;}));
 
-/* manşet: 5 sn'de bir kayan döngü */
-  const mansetler=items.slice(0,6), side=items.slice(6,10);
-  let mi=0, mZaman=0;
-  const mansetHTML=(m)=>`
-      ${fotoHTML(m,"lede-img")}
-      <span class="kick">Manşet</span>
-      <h2><a href="${href(m)}">${esc(m.title)}</a></h2>
-      ${m.desc?`<p>${esc(m.desc)}</p>`:""}
-      <time>${esc(tsa(m.pub))}</time>`;
-  manset.innerHTML=mansetler.length?`
-    <div class="lede-main" id="ledemain">${mansetHTML(mansetler[0])}</div>
-    <div class="lede-side">${side.map(a=>`
-      <article>
-      <h3><a href="${href(a)}">${esc(a.title)}</a></h3>
-      <time>${esc(tsa(a.pub))}</time></article>`).join("")}</div>`:"";
-  const lm=$("#ledemain");
-  if(lm){
-    lm.querySelectorAll("img,span,h2,p,time").forEach(el=>el.classList.add("swap"));
-    lm.addEventListener("pointerdown",()=>{mZaman=Date.now();});
+  /* manşet mozaiği: büyük kart 5 sn'de bir kayar */
+  const fotolular=items.filter(a=>a.img);
+  const heroBüyük=fotolular.slice(0,6);
+  const heroKüçük=fotolular.slice(6,13);
+  const heroHTML=(a)=>`
+      <img class="swap" src="${prox(a.img,1000,760)}" alt="" loading="lazy" onerror="this.style.display='none'">
+      <span class="fk swap">Fotoğraf: ${esc(a.src)}</span>
+      <div class="ov swap"><h3><a href="${href(a)}" style="color:#fff">${esc(a.title)}</a></h3></div>`;
+  manset.innerHTML=`<div class="hero">
+    ${heroBüyük.length?`<div class="hitem big" id="herobig">${heroHTML(heroBüyük[0])}</div>`:""}
+    ${heroKüçük.map(a=>`<a class="hitem" href="${href(a)}">
+      <img src="${prox(a.img,440,300)}" alt="" loading="lazy" onerror="this.style.display='none'">
+      <span class="fk">Fotoğraf: ${esc(a.src)}</span>
+      <div class="ov"><h3>${esc(a.title)}</h3></div></a>`).join("")}
+  </div>`;
+  const hb=$("#herobig");
+  if(hb&&heroBüyük.length>1){
+    let hi=0,hZaman=0;
+    hb.addEventListener("pointerdown",()=>{hZaman=Date.now();});
     setInterval(()=>{
-      if(Date.now()-mZaman<12000) return; // kullanıcı az önce dokunduysa bekle
-      if(document.hidden) return;
-      mi=(mi+1)%mansetler.length;
-      lm.classList.add("gecis");
-      setTimeout(()=>{
-        lm.innerHTML=mansetHTML(mansetler[mi]);
-        lm.querySelectorAll("img,span,h2,p,time").forEach(el=>el.classList.add("swap"));
-        lm.classList.remove("gecis");
-      },460);
+      if(Date.now()-hZaman<12000||document.hidden) return;
+      hi=(hi+1)%heroBüyük.length;
+      hb.classList.add("gecis");
+      setTimeout(()=>{hb.innerHTML=heroHTML(heroBüyük[hi]);hb.classList.remove("gecis");},460);
     },5000);
   }
 
@@ -291,24 +271,10 @@ async function load(){
   $("#tickerflow").innerHTML=tk+tk;
 
   /* son dakika akışı */
-  $("#akislist").innerHTML=items.slice(5,25).map(a=>`
+  $("#akislist").innerHTML=items.slice(13,30).map(a=>`
     <article>
     <h3><a href="${href(a)}">${esc(a.title)}</a></h3>
     <time>${esc(tsa(a.pub))}</time></article>`).join("");
-
-  /* kategori bölümleri */
-  const CATS=[["ekonomi","Ekonomi"],["dunya","Dünya"],["spor","Spor"]];
-  $("#cats").innerHTML=CATS.map(([id,name])=>{
-    const list=(F[id]||[]).slice(0,6);
-    if(!list.length) return "";
-    return `<section class="cat" id="${id}">
-      <div class="cat-head"><span class="dot"></span><h2>${name}</h2><span class="count">${list.length} haber</span></div>
-      <div class="grid">${list.map(a=>`
-        <article>${fotoHTML(a,"catimg")}
-        <h3><a href="${href(a)}">${esc(a.title)}</a></h3>
-        <time>${esc(tsa(a.pub))}</time></article>`).join("")}</div>
-    </section>`;
-  }).join("");
 
   /* Kim Ne Dedi? */
   const kk=j.karsilastirma||[];
@@ -324,6 +290,22 @@ async function load(){
           ${v.quote?`<q>${esc(v.quote)}</q>`:""}</div>`).join("")}
       </div>`).join("");
   }
+
+  /* kategori bölümleri */
+  const CATS=[["ekonomi","Ekonomi"],["dunya","Dünya"],["spor","Spor"]];
+  $("#cats").innerHTML=CATS.map(([id,name])=>{
+    const list=(F[id]||[]);
+    if(!list.length) return "";
+    return `<section id="${id}">
+      <div class="sec"><h2>${name}</h2><span class="count">${list.length} haber</span><i></i></div>
+      <div class="row5">${list.map(a=>`
+        <a class="mini" href="${href(a)}">
+          ${a.img?`<img src="${prox(a.img,440,248)}" alt="" loading="lazy" onerror="this.style.display='none'">`:""}
+          <h4>${esc(a.title)}</h4>
+          ${a.img?`<span class="fk">Fotoğraf: ${esc(a.src)}</span>`:""}
+        </a>`).join("")}</div>
+    </section>`;
+  }).join("");
 
   const u=new Date(j.updated);
   $("#upd").textContent="Son güncelleme: "+(isNaN(u)?"—":u.toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}));
@@ -343,8 +325,8 @@ async function loadTweets(){
       const d=new Date(t.ts);
       const temiz=String(t.text).replace(/https:\/\/\S+\s*$/,"").trim();
       const zaman=isNaN(d)?"":d.toLocaleString("tr-TR",{day:"numeric",month:"short"});
-      const ic=`<img class="twav" src="logo-kare.png" alt=""><span class="twbody"><span class="twt"><b>Milletin Bakışı</b><span class="twh">${X_HESAP?"@"+X_HESAP+" · ":""}${zaman}</span></span><span class="twx">${esc(temiz)}</span></span>`;
-      return X_HESAP?`<a class="twcard" href="https://x.com/${X_HESAP}" target="_blank" rel="noopener">${ic}</a>`:`<article class="twcard">${ic}</article>`;
+      const ic=`<img class="twav" src="logo-kare.png" alt=""><span class="twbody"><span class="twt"><b>Milletin Bakışı</b><span class="twh">@${X_HESAP} · ${zaman}</span></span><span class="twx">${esc(temiz)}</span></span>`;
+      return `<a class="twcard" href="https://x.com/${X_HESAP}" target="_blank" rel="noopener">${ic}</a>`;
     }).join("");
   }catch(e){}
 }
