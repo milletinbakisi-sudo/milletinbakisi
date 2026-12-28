@@ -132,7 +132,7 @@ footer p{font-size:14px;opacity:.7;max-width:52ch}
 
 <header class="masthead">
   <h1>MİLLETİN <span class="b">BAKIŞI</span></h1>
-  <p>Bağımsız · Otomatik · Güncel</p>
+  <p>Bağımsız · Güncel</p>
 </header>
 
 <nav class="nav" aria-label="Bölümler">
@@ -160,13 +160,13 @@ footer p{font-size:14px;opacity:.7;max-width:52ch}
     <div class="foot-grid">
       <div>
         <div class="brand">MİLLETİN <span class="b">BAKIŞI</span></div>
-        <p style="margin-top:8px">Bu sayfa otomasyonla güncellenir: haberler kaynak akışlarından derlenir, her çeyrek saatte tazelenir. Haber başlıklarına tıklayınca kaynak sitedeki orijinal içerik açılır.</p>
+        <p style="margin-top:8px">Gündem, ekonomi, dünya ve spor haberleri — tek sayfada, sade bir okuma deneyimi.</p>
       </div>
       <div>
         <p id="upd" style="font-family:var(--cond);letter-spacing:.1em;text-transform:uppercase;font-size:13px">—</p>
       </div>
     </div>
-    <div class="foot-note">Milletin Bakışı · Otomasyon altyapısı n8n + GitHub Pages</div>
+    
   </div>
 </footer>
 
@@ -193,10 +193,11 @@ wx($("#city").value);
 $("#city").addEventListener("change",e=>wx(e.target.value));
 
 /* haberler */
+const href = a => `haber.html?f=${encodeURIComponent(a._f||"gundem")}&i=${a._i}`;
 function articleHTML(a,big){
   return `<article>
     ${big&&a.img?`<figure><img src="${esc(a.img)}" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>`:""}
-    <h3><a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a></h3>
+    <h3><a href="${href(a)}">${esc(a.title)}</a></h3>
     ${big&&a.desc?`<p>${esc(a.desc)}</p>`:""}
     <time>${esc(tsa(a.pub))}</time>
   </article>`;
@@ -213,20 +214,22 @@ async function load(){
     manset.innerHTML=`<div class="state" style="grid-column:1/-1">Haber akışı şu an alınamıyor; birazdan kendiliğinden tazelenecek.</div>`;
     return;
   }
-  const F=j.feeds||{}, G=F.gundem||[];
+  const F=j.feeds||{};
+  Object.entries(F).forEach(([k,arr])=>arr.forEach((a,i)=>{a._f=k;a._i=i;}));
+  const G=F.gundem||[];
   /* manşet */
   const m=G[0], side=G.slice(1,5);
   manset.innerHTML = m?`
     <div class="lede-main">
       <span class="kicker">Manşet</span>
-      <h2><a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.title)}</a></h2>
+      <h2><a href="${href(m)}">${esc(m.title)}</a></h2>
       ${m.desc?`<p>${esc(m.desc)}</p>`:""}
       <time>${esc(tsa(m.pub))}</time>
       ${m.img?`<figure><img src="${esc(m.img)}" alt="" onerror="this.closest('figure').remove()"></figure>`:""}
     </div>
     <div class="lede-side">${side.map(a=>articleHTML(a,false)).join("")}</div>`:"";
   /* ticker */
-  const tk=G.slice(0,8).map(a=>`<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a>`).join("");
+  const tk=G.slice(0,8).map(a=>`<a href="${href(a)}">${esc(a.title)}</a>`).join("");
   $("#tickerflow").innerHTML=tk+tk;
   /* bölümler */
   const CATS=[["gundem","Gündem"],["ekonomi","Ekonomi"],["dunya","Dünya"],["spor","Spor"]];
@@ -238,7 +241,7 @@ async function load(){
       <div class="cat-head"><span class="dot"></span><h2>${name}</h2><span class="count">${list.length} haber</span></div>
       <div class="grid">${articleHTML(first,true)}${rest.slice(0,2).map(a=>articleHTML(a,true)).join("")}</div>
       <div class="rowlist" style="margin-top:10px">${rest.slice(2).map(a=>`
-        <article><h3><a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a></h3><time>${esc(tsa(a.pub))}</time></article>`).join("")}</div>
+        <article><h3><a href="${href(a)}">${esc(a.title)}</a></h3><time>${esc(tsa(a.pub))}</time></article>`).join("")}</div>
     </section>`;
   }).join("");
   const u=new Date(j.updated);
