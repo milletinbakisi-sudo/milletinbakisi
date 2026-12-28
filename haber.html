@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milletin Bakışı — Haber</title>
+<meta name="description" content="Milletin Bakışı haber okuma sayfası.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,600&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f8f7f4; --ink:#1a1a1a; --red:#a11f2e; --sun:#f7cf56; --sand:#e0dbd1;
+  --serif:"Newsreader",Georgia,serif; --cond:"Barlow Condensed","Arial Narrow",sans-serif; --sans:"Barlow",Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;min-height:100dvh}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.topbar{border-bottom:1px solid var(--sand);font-family:var(--cond);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.topbar a:hover{color:var(--red)}
+.masthead{text-align:center;padding:24px 20px 18px;border-bottom:3px double var(--ink)}
+.masthead a{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;font-size:clamp(28px,5vw,44px);text-decoration:none}
+.masthead .b{color:var(--red);font-weight:600}
+article{padding:36px 0 24px}
+.kick{font-family:var(--cond);font-weight:700;color:var(--red);letter-spacing:.2em;text-transform:uppercase;font-size:14px}
+h1{font-family:var(--serif);font-weight:300;letter-spacing:-.01em;font-size:clamp(28px,4.5vw,46px);line-height:1.12;margin:12px 0 14px}
+.meta{font-family:var(--cond);font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-bottom:20px}
+figure{margin:0 0 22px}
+img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.body p{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.75;margin-bottom:18px;max-width:68ch}
+.src{margin-top:32px;padding-top:16px;border-top:1px solid var(--sand);font-family:var(--cond);font-size:14px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.back{display:inline-block;margin:26px 0 40px;font-family:var(--cond);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:15px;border:1px solid var(--ink);padding:10px 22px;transition:background .2s ease-out,color .2s ease-out}
+.back:hover{background:var(--ink);color:var(--paper)}
+.state{padding:80px 20px;text-align:center;font-family:var(--serif);font-size:22px;opacity:.75}
+.spin{display:inline-block;width:26px;height:26px;border:3px solid var(--sand);border-top-color:var(--red);border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle;margin-right:10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a href="index.html">← Ana Sayfa</a>
+    <span id="dateline"></span>
+  </div>
+</div>
+<header class="masthead">
+  <a href="index.html">MİLLETİN <span class="b">BAKIŞI</span></a>
+</header>
+<main class="wrap">
+  <article id="art"><div class="state"><span class="spin"></span>Haber yükleniyor…</div></article>
+</main>
+<script>
+const $=(s,el=document)=>el.querySelector(s);
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("#dateline").textContent=new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const CATS={gundem:"Gündem",ekonomi:"Ekonomi",dunya:"Dünya",spor:"Spor"};
+async function load(){
+  const q=new URLSearchParams(location.search);
+  const f=q.get("f")||"gundem", i=parseInt(q.get("i")||"0",10);
+  let j;
+  try{
+    const r=await fetch("data/news.json?ts="+Date.now());
+    if(!r.ok) throw 0;
+    j=await r.json();
+  }catch(e){
+    $("#art").innerHTML=`<div class="state">Haber şu an alınamıyor. Birazdan tekrar dene.</div><a class="back" href="index.html">← Ana Sayfaya Dön</a>`;
+    return;
+  }
+  const a=(j.feeds[f]||[])[i];
+  if(!a){ $("#art").innerHTML=`<div class="state">Haber bulunamadı — liste tazelenmiş olabilir.</div><a class="back" href="index.html">← Ana Sayfaya Dön</a>`; return; }
+  document.title=a.title+" — Milletin Bakışı";
+  const paras=(a.paras&&a.paras.length?a.paras:[a.desc]).filter(Boolean);
+  const d=new Date(a.pub);
+  $("#art").innerHTML=`
+    <span class="kick">${esc(CATS[f]||"Haber")}</span>
+    <h1>${esc(a.title)}</h1>
+    <div class="meta">${isNaN(d)?"":d.toLocaleString("tr-TR",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})}</div>
+    ${a.img?`<figure><img src="${esc(a.img)}" alt="" onerror="this.closest('figure').remove()"></figure>`:""}
+    <div class="body">${paras.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+    <div class="src">Kaynak: CNN Türk</div>
+    <a class="back" href="index.html">← Ana Sayfaya Dön</a>`;
+}
+load();
+</script>
+</body>
+</html>
